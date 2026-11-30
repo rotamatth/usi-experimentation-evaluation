@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Keyboard-Only Experiment</title>
+  <!-- Link to external style.css file -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Include Google Fonts -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap">
+</head>
+<body>
+  <div id="app">
+    <!-- Welcome Page -->
+    <section id="welcome" class="page active">
+      <h1>Welcome to the Experiment</h1>
+      <p>Please read the instructions carefully before starting.</p>
+      <ul>
+        <li>You will see a sentence (e.g., "move south").</li>
+        <br>
+        <li>Just once you have read the sentence<br>and<br>you are ready to start the task<br>PRESS ENTER<br>to start the experiment.</li>
+        <br>
+        <li> You will see displayed 4 possibile answers.</li>
+        <br>
+        <li>Select the correct one using the number keys (1, 2, 3 and 4) on the keyboard.</li>
+        <br>
+        <li> Click the button below when you are ready to start the training task.</li>
+        <br>
+      </ul>
+      <button onclick="startTraining()">Start Training</button>
+    </section>
+
+    <!-- Training Task -->
+    <section id="training" class="page hidden">
+      <h2>Training Task</h2>
+      <p>Find the correct identifier for:<br> <b id="training-sentence">move south</b></p>
+      <p id="training-instructions">I'm ready, press ENTER to start</p>
+      <div id="training-options" class="options">
+        <!-- Buttons will be dynamically added -->
+      </div>
+    </section>
+
+    <!-- Demographics Form -->
+    <section id="demographics" class="page hidden">
+      <h2>Demographics</h2>
+      <form id="demographics-form">
+        <label for="age">Age:</label>
+        <input type="number" id="age" name="age" required><br>
+        
+        <label for="gender">Gender:</label>
+        <select id="gender" name="gender" required>
+          <option value="" disabled selected>Select your gender</option>
+          <option value="male">Male</option>
+          <option value="female">Female</option>
+          <option value="other">Other</option>
+        </select><br>
+        
+        <label for="coding-experience">Coding Experience (years):</label>
+        <input type="number" id="coding-experience" name="codingExperience" required><br>
+
+        <!-- Additional Questions -->
+        <label for="english-level">Is English your mother language or do you have a C1 certificate?</label><br>
+        <select id="english-level" name="englishLevel" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select><br>
+
+        <label for="dyslexia">Do you have dyslexia?</label><br>
+        <select id="dyslexia" name="dyslexia" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select><br>
+
+        <label for="epileptic">Do you have epilepsy?</label><br>
+        <select id="epileptic" name="epileptic" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select><br>
+
+        <label for="perfect-sight">Do you have perfect sight (i.e., you do not wear lenses or glasses)?</label><br>
+        <select id="perfect-sight" name="perfectSight" required>
+          <option value="" disabled selected>Select an option</option>
+          <option value="yes">Yes</option>
+          <option value="no">No</option>
+        </select><br>
+
+        <button type="submit">Start Tasks</button>
+      </form>
+    </section>
+
+    <!-- Experiment Tasks -->
+    <section id="tasks" class="page hidden">
+      <h2>Task <span id="current-task">1</span> of <span id="total-tasks">16</span></h2>
+      <p>Find the correct identifier for: <b id="task-sentence">example sentence</b></p>
+      <p id="task-instructions">I'm ready, press ENTER to start</p>
+      <div id="task-options" class="options">
+        <!-- Buttons will be dynamically added -->
+      </div>
+    </section>
+
+    <!-- Thank You -->
+    <section id="thank-you" class="page hidden">
+      <h1>Thank you for participating!</h1>
+      <p>Your responses have been recorded for analysis purposes.</p>
+      <!-- Add the Download Results button -->
+      <button id="download-results-button" onclick="downloadResults()">Download Your Results</button>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
